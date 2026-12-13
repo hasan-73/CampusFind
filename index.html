@@ -10,10 +10,32 @@
         <p>Lost Today, Found Tomorrow.</p>
         <p>Your Campus Lost & Found Portal</p>
     </header>
+    <div class="container">
+        <h2>Report an Item</h2>
+
+        <form id="itemForm">
+
+            <input type="text" id="itemName"
+            placeholder="Enter item name" required>
+
+            <select id="itemType">
+                <option value="Lost">Lost Item</option>
+                <option value="Found">Found Item</option>
+            </select>
+
+            <input type="text" id="location"
+            placeholder="Enter campus location" required>
+
+            <textarea id="description"
+            placeholder="Enter description"></textarea>
+
+            <button type="submit">Submit Report</button>
+
+        </form>
+    </div>
 <footer>
         <p>CampusFind | ICT Lab Project</p>
     </footer>
     <script src="script.js"></script>
-
 </body>
 </html>
