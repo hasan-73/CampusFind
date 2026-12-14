@@ -79,3 +79,81 @@ body::before {
 .navbar nav a:hover {
     color: #ffdede;
 }
+.container {
+    width: 85%;
+    max-width: 900px;
+
+    margin: 35px auto;
+    padding: 30px;
+
+    background: rgba(255, 255, 255, 0.88);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+}
+
+.container h2 {
+    margin-top: 0;
+    color: rgba(148, 0, 17, 0.72);
+}
+
+input,
+select,
+textarea {
+    display: block;
+    width: 100%;
+
+    padding: 12px;
+    margin: 12px 0;
+
+    border: 1px solid #ccc;
+    border-radius: 7px;
+
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+
+    background: rgba(255, 255, 255, 0.9);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: rgba(148, 0, 17, 0.72);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+button {
+    background-color: rgba(148, 0, 17, 0.72);
+    color: white;
+
+    padding: 11px 18px;
+    margin: 4px;
+
+    border: none;
+    border-radius: 6px;
+
+    cursor: pointer;
+    font-size: 14px;
+
+    transition: 0.2s;
+}
+
+button:hover {
+    background-color: rgba(148, 0, 17, 0.72);
+}
+
+.tabs {
+    margin: 15px 0;
+}
+
+.tabs button {
+    padding: 10px 18px;
+}
