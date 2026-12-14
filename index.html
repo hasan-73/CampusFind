@@ -23,7 +23,7 @@
         <a href="#items">Lost & Found</a>
     </nav>
 </header>
-    <div class="container">
+    <div class="container" id="report">
         <h2>Report an Item</h2>
 
         <form id="itemForm">
@@ -39,6 +39,16 @@
             <input type="text" id="location"
             placeholder="Enter campus location" required>
 
+              <input type="tel" id="contactNumber"
+            placeholder="Enter contact number (e.g. 03XXXXXXXXX)"
+            pattern="[0-9+() -]{10,15}"
+            title="Please enter a valid contact number"
+            required>
+
+                 <input type="date" id="itemDate" required>
+            <input type="file" id="itemImage" accept="image/*">
+
+
             <textarea id="description"
             placeholder="Enter description"></textarea>
 
@@ -46,12 +56,17 @@
 
         </form>
     </div>
-<div class="container">
+<div class="container" id="items">
 
         <h2>Lost & Found Items</h2>
 
         <input type="text" id="search"
         placeholder="Search by item name or location">
+        <div class="tabs">
+            <button onclick="setFilter('All')">All Items</button>
+            <button onclick="setFilter('Lost')">Lost Items</button>
+            <button onclick="setFilter('Found')">Found Items</button>
+        </div>
 
         <div id="itemList"></div>
 
