@@ -73,12 +73,24 @@ function displayItems() {
             var location = document.createElement("p");
             location.textContent = "Location: " + item.location;
 
+            var contact = document.createElement("p");
+
+contact.textContent = "Contact Number: " +
+    (item.contactNumber || "Not provided");
+
+var date = document.createElement("p");
+
+date.textContent = "Date: " +
+    (item.date || "Not provided");
+
             var description = document.createElement("p");
             description.textContent = "Description: " + item.description;
 
             newItem.appendChild(heading);
             newItem.appendChild(type);
             newItem.appendChild(location);
+            newItem.appendChild(contact);
+newItem.appendChild(date);
             newItem.appendChild(description);
             if (item.image) {
 
@@ -149,6 +161,8 @@ document.getElementById("itemForm").addEventListener("submit", function(event) {
     var name = document.getElementById("itemName").value.trim();
     var type = document.getElementById("itemType").value;
     var location = document.getElementById("location").value.trim();
+    var contactNumber = document.getElementById("contactNumber").value.trim();
+    var date = document.getElementById("itemDate").value;
     var description = document.getElementById("description").value.trim();
 
     var imageFile = document.getElementById("itemImage").files[0];
@@ -166,6 +180,8 @@ document.getElementById("itemForm").addEventListener("submit", function(event) {
             name: name,
             type: type,
             location: location,
+            contactNumber: contactNumber,
+            date: date,
             description: description,
             image: imageData,
             returned: false
