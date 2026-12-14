@@ -90,6 +90,43 @@ function displayItems() {
     newItem.appendChild(image);
 
 }
+var status = document.createElement("p");
+
+status.textContent = "Status: " +
+    (item.returned ? "Returned" : "Active");
+
+if (item.returned) {
+    status.className = "returned";
+}
+
+newItem.appendChild(status);
+
+if (!item.returned) {
+
+    var returnButton = document.createElement("button");
+
+    returnButton.textContent = "Mark as Returned";
+    returnButton.className = "return-btn";
+
+    returnButton.onclick = function() {
+        markReturned(index);
+    };
+
+    newItem.appendChild(returnButton);
+
+}
+
+var deleteButton = document.createElement("button");
+
+deleteButton.textContent = "Delete Report";
+deleteButton.className = "delete-btn";
+
+deleteButton.onclick = function() {
+    deleteItem(index);
+};
+
+newItem.appendChild(deleteButton);
+
             itemList.appendChild(newItem);
         }
 
@@ -170,3 +207,36 @@ document.getElementById("itemForm").addEventListener("submit", function(event) {
     }
 
 });
+
+function markReturned(index) {
+
+    var items = getItems();
+
+    items[index].returned = true;
+
+    saveItems(items);
+
+    displayItems();
+
+    alert("Item marked as returned!");
+
+}
+
+function deleteItem(index) {
+
+    var answer = confirm("Are you sure you want to delete this report?");
+
+    if (answer) {
+
+        var items = getItems();
+
+        items.splice(index, 1);
+
+        saveItems(items);
+
+        displayItems();
+
+    }
+
+}
+
