@@ -1,7 +1,6 @@
 * {
     box-sizing: border-box;
 }
-
 body {
     font-family: Arial, sans-serif;
     margin: 0;
@@ -10,7 +9,6 @@ body {
     position: relative;
     isolation: isolate;
 }
-
 body::before {
     content: "";
     position: fixed;
@@ -21,36 +19,30 @@ body::before {
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-
     filter: blur(7px);
 }
 .navbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-
     padding: 15px 45px;
-
     background: rgba(148, 0, 17, 0.72);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
 
     color: white;
 }
-
 .logo-section {
     display: flex;
     align-items: center;
     gap: 15px;
 }
-
 .logo-section img {
     width: 60px;
     height: 60px;
     object-fit: contain;
     border-radius: 6px;
 }
-
 .brand-text h2 {
     margin: 0;
     font-size: 25px;
@@ -62,12 +54,10 @@ body::before {
     font-size: 13px;
     color: rgba(255, 255, 255, 0.8);
 }
-
 .navbar nav {
     display: flex;
     gap: 25px;
 }
-
 .navbar nav a {
     color: white;
     text-decoration: none;
@@ -75,7 +65,6 @@ body::before {
     font-weight: bold;
     transition: 0.2s;
 }
-
 .navbar nav a:hover {
     color: #ffdede;
 }
@@ -94,12 +83,10 @@ body::before {
     border-radius: 14px;
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
 }
-
 .container h2 {
     margin-top: 0;
     color: rgba(148, 0, 17, 0.72);
 }
-
 input,
 select,
 textarea {
@@ -117,19 +104,16 @@ textarea {
 
     background: rgba(255, 255, 255, 0.9);
 }
-
 input:focus,
 select:focus,
 textarea:focus {
     outline: none;
     border-color: rgba(148, 0, 17, 0.72);
 }
-
 textarea {
     resize: vertical;
     min-height: 90px;
 }
-
 button {
     background-color: rgba(148, 0, 17, 0.72);
     color: white;
@@ -145,15 +129,85 @@ button {
 
     transition: 0.2s;
 }
-
 button:hover {
     background-color: rgba(148, 0, 17, 0.72);
 }
-
 .tabs {
     margin: 15px 0;
 }
-
 .tabs button {
     padding: 10px 18px;
+}
+.item {
+    background: rgba(238, 243, 250, 0.95);
+
+    padding: 18px;
+    margin: 15px 0;
+
+    border-radius: 10px;
+    text-align: left;
+
+    border: 1px solid rgba(23, 59, 112, 0.1);
+}
+.item h3 {
+    margin-top: 0;
+    color: rgba(0, 0, 0, 0.72);
+    font-family: cursive;
+}
+.item img {
+    display: block;
+    width: 180px;
+    height: 140px;
+
+    object-fit: cover;
+
+    border-radius: 8px;
+    margin-top: 12px;
+}
+.lost {
+    color: rgba(218, 0, 25, 0.72);
+    font-weight: bold;
+}
+.found {
+    color: #16803c;
+    font-weight: bold;
+}
+.returned {
+    color: green;
+    font-weight: bold;
+}
+.delete-btn {
+    background-color: rgba(148, 0, 17, 0.72);
+}
+.delete-btn:hover {
+    background-color: rgba(148, 0, 17, 0.72);
+}
+.return-btn {
+    background-color: #16803c;
+}
+.return-btn:hover {
+    background-color: #11632e;
+}
+@media (max-width: 600px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
+        padding: 18px;
+    }
+    .navbar nav {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .container {
+        width: 92%;
+        padding: 20px;
+    }
+    .brand-text h2 {
+        font-size: 22px;
+    }
+    .tabs button {
+        padding: 9px 12px;
+    }
 }
