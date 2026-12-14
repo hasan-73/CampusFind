@@ -80,7 +80,16 @@ function displayItems() {
             newItem.appendChild(type);
             newItem.appendChild(location);
             newItem.appendChild(description);
+            if (item.image) {
 
+    var image = document.createElement("img");
+
+    image.src = item.image;
+    image.alt = item.name;
+
+    newItem.appendChild(image);
+
+}
             itemList.appendChild(newItem);
         }
 
@@ -95,3 +104,69 @@ function displayItems() {
 document.getElementById("search").addEventListener("input", displayItems);
 
 displayItems();
+
+document.getElementById("itemForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    var name = document.getElementById("itemName").value.trim();
+    var type = document.getElementById("itemType").value;
+    var location = document.getElementById("location").value.trim();
+    var description = document.getElementById("description").value.trim();
+
+    var imageFile = document.getElementById("itemImage").files[0];
+
+    if (imageFile && imageFile.size > 1024 * 1024) {
+        alert("Please select an image smaller than 1 MB.");
+        return;
+    }
+
+    function saveNewItem(imageData) {
+
+        var items = getItems();
+
+        var newItem = {
+            name: name,
+            type: type,
+            location: location,
+            description: description,
+            image: imageData,
+            returned: false
+        };
+
+        items.push(newItem);
+
+        try {
+            saveItems(items);
+        } catch (error) {
+            alert("Could not save the report. Try a smaller image.");
+            return;
+        }
+
+        alert("Report submitted successfully!");
+
+        document.getElementById("itemForm").reset();
+
+        displayItems();
+
+    }
+
+    if (imageFile) {
+
+        var reader = new FileReader();
+
+        reader.onload = function() {
+            saveNewItem(reader.result);
+        };
+
+        reader.onerror = function() {
+            alert("Could not read the selected image.");
+        };
+
+        reader.readAsDataURL(imageFile);
+
+    } else {
+        saveNewItem("");
+    }
+
+});
