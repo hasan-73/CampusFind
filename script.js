@@ -165,7 +165,14 @@ deleteButton.onclick = function() {
     deleteItem(index);
 };
 
+var detailsButton = document.createElement("button");
+detailsButton.textContent = "View Details";
+detailsButton.onclick = function() {
+    viewItemDetails(index);
+};
+
 newItem.appendChild(deleteButton);
+newItem.appendChild(detailsButton);
 
             itemList.appendChild(newItem);
         }
@@ -290,5 +297,55 @@ function deleteItem(index) {
 
     }
 
+}
+
+function viewItemDetails(index) {
+
+    var items = getItems();
+    var item = items[index];
+
+    var modalDetails = document.getElementById("modalDetails");
+    var modal = document.getElementById("itemModal");
+
+    modalDetails.innerHTML = "";
+
+    var title = document.createElement("h2");
+    title.textContent = item.name;
+
+    modalDetails.appendChild(title);
+
+    if (item.image) {
+        var image = document.createElement("img");
+        image.src = item.image;
+        image.alt = item.name;
+        image.style.width = "100%";
+        image.style.maxHeight = "250px";
+        image.style.objectFit = "contain";
+
+        modalDetails.appendChild(image);
+    }
+
+    var details = [
+        "Type: " + item.type,
+        "Category: " + (item.category || "Not specified"),
+        "Location: " + item.location,
+        "Contact: " + (item.contactNumber || "Not provided"),
+        "Date: " + (item.date || "Not specified"),
+        "Description: " + (item.description || "No description"),
+        "Status: " + (item.returned ? "Returned" : "Active")
+    ];
+
+    details.forEach(function(detail) {
+        var paragraph = document.createElement("p");
+        paragraph.textContent = detail;
+        modalDetails.appendChild(paragraph);
+    });
+
+    modal.style.display = "block";
+}
+
+
+function closeItemDetails() {
+    document.getElementById("itemModal").style.display = "none";
 }
 
