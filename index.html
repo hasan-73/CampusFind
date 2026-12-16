@@ -73,6 +73,29 @@
 
         <input type="text" id="search"
         placeholder="Search by item name or location">
+
+        <select id="categoryFilter">
+    <option value="All">All Categories</option>
+    <option value="Electronics">Electronics</option>
+    <option value="Documents">Documents</option>
+    <option value="Bags">Bags</option>
+    <option value="Books">Books</option>
+    <option value="Accessories">Accessories</option>
+    <option value="Clothing">Clothing</option>
+    <option value="Other">Other</option>
+</select>
+
+<select id="statusFilter">
+    <option value="All">All Statuses</option>
+    <option value="Active">Active</option>
+    <option value="Returned">Returned</option>
+</select>
+
+<select id="sortItems">
+    <option value="newest">Newest First</option>
+    <option value="oldest">Oldest First</option>
+</select>
+
         <div class="tabs">
             <button onclick="setFilter('All')">All Items</button>
             <button onclick="setFilter('Lost')">Lost Items</button>

@@ -41,23 +41,47 @@ function displayItems() {
 
     var items = getItems();
 
-    var itemList = document.getElementById("itemList");
+var itemList = document.getElementById("itemList");
 
-    var search = document.getElementById("search").value.toLowerCase();
+var search = document.getElementById("search").value.toLowerCase();
+
+var categoryFilter = document.getElementById("categoryFilter").value;
+
+var statusFilter = document.getElementById("statusFilter").value;
+
+var sortOrder = document.getElementById("sortItems").value;
 
     itemList.innerHTML = "";
 
-    var foundItems = 0;
+// Sort items by date
+items.sort(function(a, b) {
+
+    if (sortOrder === "newest") {
+        return new Date(b.date || 0) - new Date(a.date || 0);
+    } else {
+        return new Date(a.date || 0) - new Date(b.date || 0);
+    }
+
+});
+
+var foundItems = 0;
 
     items.forEach(function(item, index) {
 
         if (
-            (currentFilter === "All" || item.type === currentFilter) &&
-            (
-                item.name.toLowerCase().includes(search) ||
-                item.location.toLowerCase().includes(search)
-            )
-        ) {
+    (currentFilter === "All" || item.type === currentFilter) &&
+
+    (categoryFilter === "All" || item.category === categoryFilter) &&
+
+    (statusFilter === "All" ||
+    (statusFilter === "Returned" && item.returned) ||
+    (statusFilter === "Active" && !item.returned)) &&
+
+    (
+        item.name.toLowerCase().includes(search) ||
+        item.location.toLowerCase().includes(search)
+    )
+) {
 
             foundItems++;
 
@@ -155,6 +179,12 @@ newItem.appendChild(deleteButton);
 }
 
 document.getElementById("search").addEventListener("input", displayItems);
+
+document.getElementById("categoryFilter").addEventListener("change", displayItems);
+
+document.getElementById("statusFilter").addEventListener("change", displayItems);
+
+document.getElementById("sortItems").addEventListener("change", displayItems);
 
 displayItems();
 
