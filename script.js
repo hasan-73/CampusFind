@@ -70,6 +70,9 @@ function displayItems() {
             var type = document.createElement("p");
             type.textContent = "Type: " + item.type;
 
+            var category = document.createElement("p");
+category.textContent = "Category: " + (item.category || "Not specified");
+
             var location = document.createElement("p");
             location.textContent = "Location: " + item.location;
 
@@ -88,6 +91,7 @@ date.textContent = "Date: " +
 
             newItem.appendChild(heading);
             newItem.appendChild(type);
+            newItem.appendChild(category);
             newItem.appendChild(location);
             newItem.appendChild(contact);
 newItem.appendChild(date);
@@ -160,6 +164,7 @@ document.getElementById("itemForm").addEventListener("submit", function(event) {
 
     var name = document.getElementById("itemName").value.trim();
     var type = document.getElementById("itemType").value;
+    var category = document.getElementById("itemCategory").value;
     var location = document.getElementById("location").value.trim();
     var contactNumber = document.getElementById("contactNumber").value.trim();
     var date = document.getElementById("itemDate").value;
@@ -179,6 +184,7 @@ document.getElementById("itemForm").addEventListener("submit", function(event) {
         var newItem = {
             name: name,
             type: type,
+            category: category,
             location: location,
             contactNumber: contactNumber,
             date: date,
