@@ -355,3 +355,38 @@ button:hover {
 .page.active {
     display: block;
 }
+
+.claim-card {
+    background: rgba(255, 255, 255, 0.85);
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+}
+
+.claim-card h4 {
+    color: #b22222;
+    margin-bottom: 10px;
+}
+
+.claim-card p {
+    margin: 6px 0;
+}
+
+.claim-card button {
+    padding: 8px 15px;
+    margin: 10px 8px 0 0;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.claim-card button:first-of-type {
+    background: #28a745;
+    color: white;
+}
+
+.claim-card button:last-of-type {
+    background: #dc3545;
+    color: white;
+}

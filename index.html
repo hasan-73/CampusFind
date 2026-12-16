@@ -129,6 +129,37 @@
     </div>
 </div>
 
+<div id="claimModal" class="modal">
+    <div class="modal-content">
+
+        <span class="close-modal" onclick="closeClaimForm()">&times;</span>
+
+        <h2>Request to Claim Item</h2>
+        <p>Provide your details to verify ownership of this item.</p>
+
+        <form id="claimForm">
+
+            <input type="text" id="claimName"
+            placeholder="Enter your full name" required>
+
+            <input type="tel" id="claimContact"
+            placeholder="Enter your contact number"
+            pattern="[0-9+() -]{10,15}"
+            title="Please enter a valid contact number"
+            required>
+
+            <textarea id="claimReason"
+            placeholder="Explain why you believe this item belongs to you"
+            required></textarea>
+
+            <button type="submit">Submit Claim Request</button>
+
+        </form>
+
+    </div>
+</div>
+
+
     </div>
     </div>
 <div id="admin" class="page">
@@ -166,6 +197,8 @@
     </div>
            <h3>Recent Reports</h3>
     <div id="recentReports"></div>
+    <h3>Claim Requests</h3>
+<div id="claimRequests"></div>
 
     </div>
 </div>

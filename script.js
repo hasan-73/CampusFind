@@ -1,4 +1,4 @@
-
+var selectedClaimItemIndex = null;
 function getItems() {
     return JSON.parse(localStorage.getItem("items")) || [];
 }
@@ -39,7 +39,8 @@ function setFilter(type) {
 
 function displayItems() {
 
-    var items = getItems();
+    var originalItems = getItems();
+var items = originalItems.slice();
 
 var itemList = document.getElementById("itemList");
 
@@ -66,7 +67,10 @@ items.sort(function(a, b) {
 
 var foundItems = 0;
 
-    items.forEach(function(item, index) {
+    items.forEach(function(item) {
+    var index = originalItems.findIndex(function(savedItem) {
+        return savedItem === item;
+    });
 
         if (
     (currentFilter === "All" || item.type === currentFilter) &&
@@ -174,6 +178,19 @@ detailsButton.onclick = function() {
 newItem.appendChild(deleteButton);
 newItem.appendChild(detailsButton);
 
+if (item.type === "Found" && !item.returned) {
+
+    var claimButton = document.createElement("button");
+
+    claimButton.textContent = "Request to Claim";
+
+    claimButton.onclick = function() {
+        openClaimForm(index);
+    };
+
+    newItem.appendChild(claimButton);
+}
+
             itemList.appendChild(newItem);
         }
 
@@ -269,6 +286,35 @@ document.getElementById("itemForm").addEventListener("submit", function(event) {
 
 });
 
+document.getElementById("claimForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    var claims = JSON.parse(localStorage.getItem("claims")) || [];
+    var items = getItems();
+
+    var selectedItem = items[selectedClaimItemIndex];
+
+    var newClaim = {
+        id: Date.now(),
+        itemName: selectedItem.name,
+        itemCategory: selectedItem.category,
+        itemLocation: selectedItem.location,
+        claimantName: document.getElementById("claimName").value,
+        contactNumber: document.getElementById("claimContact").value,
+        reason: document.getElementById("claimReason").value,
+        status: "Pending",
+        submittedAt: new Date().toLocaleDateString()
+    };
+
+    claims.push(newClaim);
+    localStorage.setItem("claims", JSON.stringify(claims));
+
+    alert("Your claim request has been submitted successfully!");
+
+    closeClaimForm();
+    displayDashboard();
+});
+
 function markReturned(index) {
 
     var items = getItems();
@@ -346,6 +392,16 @@ function viewItemDetails(index) {
     modal.style.display = "block";
 }
 
+function openClaimForm(index) {
+    selectedClaimItemIndex = index;
+    document.getElementById("claimModal").style.display = "block";
+}
+
+function closeClaimForm() {
+    document.getElementById("claimModal").style.display = "none";
+    document.getElementById("claimForm").reset();
+    selectedClaimItemIndex = null;
+}
 
 function closeItemDetails() {
     document.getElementById("itemModal").style.display = "none";
@@ -421,7 +477,9 @@ function displayDashboard() {
         recentReports.appendChild(reportCard);
 
     });
+    displayClaimRequests();
 }
+
 function showPage(pageId) {
 
     var pages = document.querySelectorAll(".page");
@@ -437,3 +495,61 @@ function showPage(pageId) {
     }
 }
 showPage("home");
+
+function displayClaimRequests() {
+    var claims = JSON.parse(localStorage.getItem("claims")) || [];
+    var claimRequests = document.getElementById("claimRequests");
+
+    claimRequests.innerHTML = "";
+
+    if (claims.length === 0) {
+        claimRequests.innerHTML = "<p>No claim requests yet.</p>";
+        return;
+    }
+
+    claims.forEach(function(claim) {
+        var claimCard = document.createElement("div");
+        claimCard.className = "claim-card";
+
+        claimCard.innerHTML = `
+            <h4>${claim.itemName}</h4>
+            <p><strong>Claimant:</strong> ${claim.claimantName}</p>
+            <p><strong>Contact:</strong> ${claim.contactNumber}</p>
+            <p><strong>Reason:</strong> ${claim.reason}</p>
+            <p><strong>Submitted:</strong> ${claim.submittedAt}</p>
+            <p><strong>Status:</strong> ${claim.status}</p>
+        `;
+if (claim.status === "Pending") {
+    var approveButton = document.createElement("button");
+    approveButton.textContent = "Approve";
+    approveButton.onclick = function() {
+        updateClaimStatus(claim.id, "Approved");
+    };
+
+    var rejectButton = document.createElement("button");
+    rejectButton.textContent = "Reject";
+    rejectButton.onclick = function() {
+        updateClaimStatus(claim.id, "Rejected");
+    };
+
+    claimCard.appendChild(approveButton);
+    claimCard.appendChild(rejectButton);
+}
+        claimRequests.appendChild(claimCard);
+    });
+}
+function updateClaimStatus(claimId, newStatus) {
+    var claims = JSON.parse(localStorage.getItem("claims")) || [];
+
+    var updatedClaims = claims.map(function(claim) {
+        if (claim.id === claimId) {
+            claim.status = newStatus;
+        }
+        return claim;
+    });
+
+    localStorage.setItem("claims", JSON.stringify(updatedClaims));
+
+    displayClaimRequests();
+    displayDashboard();
+}
