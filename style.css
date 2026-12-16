@@ -348,3 +348,10 @@ button:hover {
         font-size: 23px;
     }
 }
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}

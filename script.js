@@ -422,3 +422,18 @@ function displayDashboard() {
 
     });
 }
+function showPage(pageId) {
+
+    var pages = document.querySelectorAll(".page");
+
+    pages.forEach(function(page) {
+        page.classList.remove("active");
+    });
+
+    var selectedPage = document.getElementById(pageId);
+
+    if (selectedPage) {
+        selectedPage.classList.add("active");
+    }
+}
+showPage("home");
