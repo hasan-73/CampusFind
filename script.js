@@ -179,9 +179,11 @@ newItem.appendChild(detailsButton);
 
     });
 
-    if (foundItems === 0) {
-        itemList.textContent = "No items found.";
-    }
+   if (foundItems === 0) {
+    itemList.textContent = "No items found.";
+}
+
+displayDashboard();
 
 }
 
@@ -348,4 +350,75 @@ function viewItemDetails(index) {
 function closeItemDetails() {
     document.getElementById("itemModal").style.display = "none";
 }
+function displayDashboard() {
 
+    var items = getItems();
+
+    var claims = JSON.parse(localStorage.getItem("claims")) || [];
+
+    var totalReports = items.length;
+
+    var lostItems = items.filter(function(item) {
+        return item.type === "Lost";
+    }).length;
+
+    var foundItems = items.filter(function(item) {
+        return item.type === "Found";
+    }).length;
+
+    var returnedItems = items.filter(function(item) {
+        return item.returned === true;
+    }).length;
+
+    var pendingClaimsCount = claims.filter(function(claim) {
+        return claim.status === "Pending";
+    }).length;
+
+    document.getElementById("totalReports").textContent = totalReports;
+
+    document.getElementById("lostCount").textContent = lostItems;
+
+    document.getElementById("foundCount").textContent = foundItems;
+
+    document.getElementById("returnedCount").textContent = returnedItems;
+
+    document.getElementById("pendingClaims").textContent = pendingClaimsCount;
+
+    var recentReports = document.getElementById("recentReports");
+
+    recentReports.innerHTML = "";
+
+    if (items.length === 0) {
+        recentReports.textContent = "No reports available yet.";
+        return;
+    }
+    var recentItems = items.slice(-5).reverse();
+
+    recentItems.forEach(function(item) {
+
+        var reportCard = document.createElement("div");
+
+        reportCard.className = "recent-report-card";
+
+        var name = document.createElement("h4");
+        name.textContent = item.name;
+
+        var type = document.createElement("p");
+        type.textContent = "Type: " + item.type;
+
+        var location = document.createElement("p");
+        location.textContent = "Location: " + item.location;
+
+        var status = document.createElement("p");
+        status.textContent = "Status: " +
+            (item.returned ? "Returned" : "Active");
+
+        reportCard.appendChild(name);
+        reportCard.appendChild(type);
+        reportCard.appendChild(location);
+        reportCard.appendChild(status);
+
+        recentReports.appendChild(reportCard);
+
+    });
+}
